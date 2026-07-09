@@ -1,0 +1,417 @@
+You are a professional Python quantitative developer and stock market swing trader.
+
+Create a complete Python 3 application for screening NSE and BSE stocks for Weekly and Monthly swing trading opportunities.
+
+#########################
+DATA SOURCE
+#########################
+
+Use Yahoo Finance (yfinance).
+
+Download all NSE and BSE listed stocks automatically.
+
+Automatically detect NSE and BSE symbols.
+
+Download at least
+
+• 5 years Weekly data
+• 10 years Monthly data
+
+Support automatic daily update.
+
+#########################
+TIMEFRAMES
+#########################
+
+1. Weekly
+2. Monthly
+
+#########################
+LONG TERM TREND FILTER
+#########################
+
+Weekly Close > Weekly EMA 20
+
+Weekly EMA20 > Weekly EMA50
+
+Weekly EMA50 > Weekly EMA200
+
+Monthly Close > Monthly EMA20
+
+Monthly EMA20 rising
+
+#########################
+PRICE ACTION FILTER
+#########################
+
+Stock should have made
+
+Higher High
+
+Higher Low
+
+during last 10 candles.
+
+No lower lows.
+
+#########################
+BREAKOUT FILTER
+#########################
+
+Close above highest high of previous
+
+10 candles
+
+AND
+
+Volume > 1.5 × average volume of previous 10 candles.
+
+#########################
+MOMENTUM FILTER
+#########################
+
+Weekly RSI
+
+between
+
+55 and 70
+
+Monthly RSI
+
+greater than 55
+
+MACD Line > Signal
+
+MACD Histogram increasing
+
+ADX >25
+
+DI+ > DI-
+
+#########################
+VOLUME FILTER
+#########################
+
+Current Volume
+
+>
+
+150%
+
+of average volume of previous
+
+10 candles
+
+#########################
+VOLATILITY FILTER
+#########################
+
+ATR%
+
+between
+
+2%
+
+and
+
+8%
+
+#########################
+QUALITY FILTER
+#########################
+
+Price
+
+>
+
+₹100
+
+Market Cap
+
+>
+
+₹2000 Crores
+
+Average Daily Value
+
+>
+
+₹10 Crores
+
+#########################
+INSTITUTIONAL FILTER
+#########################
+
+Delivery %
+
+Higher than previous week
+
+(Optional)
+
+#########################
+EXCLUDE
+#########################
+
+ETF
+
+Mutual Funds
+
+REIT
+
+INVIT
+
+Penny stocks
+
+Price below ₹100
+
+#########################
+SCORING SYSTEM
+#########################
+
+Create a Swing Score out of 100.
+
+Example
+
+Trend =30
+
+Momentum =20
+
+Breakout =20
+
+Volume =15
+
+Price Action =15
+
+Sort descending.
+
+#########################
+OUTPUT
+#########################
+
+Generate
+
+CSV
+
+Excel
+
+HTML Report
+
+Top 100 Stocks
+
+Columns
+
+Symbol
+
+Company
+
+Sector
+
+Close
+
+Weekly Trend
+
+Monthly Trend
+
+RSI
+
+MACD
+
+ADX
+
+Volume Ratio
+
+ATR%
+
+Swing Score
+
+Signal
+
+Strong Buy
+
+Buy
+
+Watch
+
+#########################
+CHART
+#########################
+
+Save chart for every selected stock.
+
+Include
+
+Candlestick
+
+EMA20
+
+EMA50
+
+EMA200
+
+Volume
+
+RSI
+
+MACD
+
+Save as PNG.
+
+#########################
+REPORT
+#########################
+
+Create beautiful HTML Dashboard.
+
+Include
+
+Top Gainers
+
+Top Swing Stocks
+
+Sector Strength
+
+Best Breakouts
+
+Highest Volume
+
+Highest Score
+
+#########################
+AUTOMATION
+#########################
+
+Run automatically
+
+Every day
+
+at
+
+4:00 PM IST
+
+using APScheduler.
+
+Automatically update data.
+
+Skip weekends.
+
+#########################
+LOGGING
+#########################
+
+Create log file.
+
+Save execution time.
+
+Show
+
+Stocks Scanned
+
+Stocks Passed
+
+Execution Time
+
+#########################
+PROJECT STRUCTURE
+#########################
+
+main.py
+
+config.py
+
+download_data.py
+
+indicators.py
+
+scanner.py
+
+reports.py
+
+charts.py
+
+scheduler.py
+
+utils.py
+
+logs/
+
+reports/
+
+charts/
+
+data/
+
+#########################
+REQUIREMENTS
+#########################
+
+Use
+
+pandas
+
+numpy
+
+ta
+
+yfinance
+
+mplfinance
+
+openpyxl
+
+xlsxwriter
+
+plotly
+
+APScheduler
+
+tqdm
+
+#########################
+CODE QUALITY
+#########################
+
+Object-oriented design.
+
+Functions fully documented.
+
+Type hints.
+
+Error handling.
+
+Retry failed downloads.
+
+Multi-threaded downloads.
+
+Progress bar.
+
+Configuration file.
+
+#########################
+BONUS FEATURES
+#########################
+
+Find
+
+Fresh Weekly Breakouts
+
+Monthly Breakouts
+
+Stocks near All-Time High
+
+52 Week High Breakout
+
+Volatility Contraction Pattern (VCP)
+
+Stage 2 Breakout
+
+Cup and Handle
+
+Flat Base
+
+Ascending Triangle
+
+Relative Strength vs Nifty 500
+
+Export watchlist for TradingView.
+
+Generate Telegram-ready summary message.
